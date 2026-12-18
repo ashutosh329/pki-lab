@@ -1,0 +1,17 @@
+# Never commit private keys, keystores or secrets
+*.key
+*.p12
+*.pfx
+*.jks
+*.p8
+*-key.pem
+*_key.pem
+.env
+secrets/
+# Docker volumes (database files)
+data/
+# Lab output (regenerate it, don't commit it)
+out/
+*.log
+# Lab offline root working folder (keys, CA database)
+root-authority/
