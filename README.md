@@ -12,7 +12,7 @@ I work in CA operations as a PKI professional. This repo rebuilds the way a lice
 | 01 | [EJBCA in Docker](labs/01-ejbca-docker/) | EJBCA Community + MariaDB, locked down to client-cert admin access | 🚧 |
 | 02 | [Three-tier hierarchy](labs/02-three-tier-hierarchy/) | Offline root → licensed CA (external CSR signing) → sub-CA → end entities, with roles and a ceremony log | 📅 |
 | 03 | [Revocation](labs/03-revocation/) | CRL and OCSP, proven with OpenSSL | 📅 |
-| 04 | HSM and key ceremony | PKCS#11 crypto token with SoftHSM, scripted ceremony | 📅 |
+| 04 | HSM and key ceremony | PKCS#11 crypto token with SoftHSM, scripted ceremony (needs Community 9.3.x or the Enterprise trial: Community 9.6+ dropped HSM tokens) | 📅 |
 | 05 | Automation | ACME (certbot), EST and REST API enrolment | 📅 |
 | 06 | Kubernetes | Helm deploy, cert-manager, ConfigDump as code | 📅 |
 | 07 | Post-quantum | ML-DSA and hybrid CA chain, migration runbook | 📅 |

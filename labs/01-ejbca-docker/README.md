@@ -24,6 +24,12 @@ docker image inspect keyfactor/ejbca-ce:latest --format '{{json .Config.Labels}}
 
 The admin web page footer also shows the version. Container docs use names like `9.3.5-7.4`: the first number is EJBCA, the second is the container build, so `7.x` there is not the EJBCA version.
 
+## Crypto tokens in Community
+
+Since **EJBCA Community 9.6**, HSM (PKCS#11) crypto tokens need Enterprise Edition ([release notes](https://docs.keyfactor.com/ejbca/latest/ejbca-community-9-6-release-notes)). On the latest Community image only **Soft** crypto tokens are offered. That is fine for labs 01 to 03: soft tokens support RSA-4096 CA keys.
+
+For HSM work (lab 04), either pin an older Community image (9.3.x) and add SoftHSM to it, or use the Enterprise trial. The PKCS#11 option only appears when EJBCA can see a PKCS#11 library.
+
 ## Database choice
 
 | Database | Works with the Community container? | Notes |
