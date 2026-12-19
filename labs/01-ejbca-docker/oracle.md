@@ -4,10 +4,10 @@ EJBCA supports Oracle, and Keyfactor documents it for its Enterprise containers 
 
 ## 1. Prepare the Oracle user
 
-Connect to the pluggable database (for Oracle Free/XE this is usually `FREEPDB1` or `XEPDB1`), not the root container:
+Connect to the pluggable database (for Oracle 21c XE it is `XEPDB1`; for 23ai Free it is `FREEPDB1`), not the root container:
 
 ```sql
-ALTER SESSION SET container = FREEPDB1;   -- use your PDB name (SHOW pdbs;)
+ALTER SESSION SET container = XEPDB1;     -- 21c XE; check with SHOW pdbs;
 CREATE USER ejbca IDENTIFIED BY "<strong password>";
 GRANT CREATE SESSION, CREATE TABLE, CREATE VIEW, CREATE SEQUENCE, CREATE SYNONYM TO ejbca;
 GRANT CREATE ANY TRIGGER, CREATE ANY PROCEDURE TO ejbca;
@@ -21,12 +21,12 @@ Grants are from Keyfactor's [Creating the Database](https://docs.keyfactor.com/e
 In `docker-compose.yml`, remove the MariaDB service and change the EJBCA environment:
 
 ```yaml
-      DATABASE_JDBC_URL: jdbc:oracle:thin:@//oracle-db:1521/FREEPDB1
+      DATABASE_JDBC_URL: jdbc:oracle:thin:@//oracle-db:1521/XEPDB1
       DATABASE_USER: ejbca
       DATABASE_PASSWORD: ${DB_PASSWORD}
 ```
 
-`oracle-db` must resolve from inside the EJBCA container: put both containers on the same Docker network, or use the host's IP if Oracle runs outside Docker.
+`oracle-db` must resolve from inside the EJBCA container. If Oracle runs in Docker, put both containers on the same Docker network and use its container name. If Oracle runs on the host, use `host.docker.internal` (Docker Desktop) or the host IP, and make sure the listener accepts remote connections on 1521.
 
 ## 3. Check whether the driver is there
 
