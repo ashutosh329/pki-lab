@@ -30,6 +30,11 @@ services:
       DATABASE_JDBC_URL: jdbc:mariadb://ejbca-database:3306/ejbca?characterEncoding=UTF-8
       DATABASE_USER: ejbca
       DATABASE_PASSWORD: ${DB_PASSWORD}
+      # Production-style: set these BEFORE the first start and never change them.
+      # They protect stored secrets; losing or changing them breaks an existing install.
+      PASSWORD_ENCRYPTION_KEY: ${PASSWORD_ENCRYPTION_KEY}
+      CA_KEYSTOREPASS: ${CA_KEYSTOREPASS}
+      EJBCA_CLI_DEFAULTPASSWORD: ${EJBCA_CLI_DEFAULTPASSWORD}
       LOG_LEVEL_APP: INFO
       LOG_LEVEL_SERVER: INFO
       TLS_SETUP_ENABLED: simple
