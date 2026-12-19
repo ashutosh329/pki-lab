@@ -14,6 +14,16 @@
 6. Admin Web, Roles: add your SuperAdmin cert to **Super Administrator Role** (match on X509 CN), then delete the `PublicAccessAuthenticationToken` member.
 7. Restart the browser and confirm the admin UI now asks for your certificate.
 
+## Check your EJBCA version
+
+Use the current 9.x Community release. The tutorials in this repo follow 9.x, and older 7.x images (for example `primekey/ejbca-ce`) are out of date.
+
+```
+docker image inspect keyfactor/ejbca-ce:latest --format '{{json .Config.Labels}}' | jq
+```
+
+The admin web page footer also shows the version. Container docs use names like `9.3.5-7.4`: the first number is EJBCA, the second is the container build, so `7.x` there is not the EJBCA version.
+
 ## Database choice
 
 | Database | Works with the Community container? | Notes |
