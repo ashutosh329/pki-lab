@@ -19,6 +19,10 @@ I work in CA operations as a PKI professional. This repo rebuilds the way a lice
 
 Status: ✅ done · 🚧 in progress · 📅 planned
 
+## Guides
+
+- [From CPS to EJBCA](docs/cps-to-ejbca/) ([PDF](docs/cps-to-ejbca/cps-to-ejbca-guide.pdf)): the order for turning a CA's Certification Practice Statement into an EJBCA configuration, with a blank [CPS mapping sheet](docs/cps-to-ejbca/cps-mapping-template.xlsx).
+
 ## Tools
 
 - [`scripts/inspect-cert.sh`](scripts/inspect-cert.sh): one-screen summary of any certificate (subject, issuer, validity, key, EKU, CDP, AIA).
