@@ -1,6 +1,6 @@
 # pki-lab
 
-Hands-on, reproducible PKI labs: building and running certificate authorities with **EJBCA**, **OpenSSL**, ACME and post-quantum algorithms. Every lab runs on a laptop with Docker and can be rebuilt from this repo.
+Hands-on, reproducible PKI labs: building and running certificate authorities with **EJBCA**, signing services with **SignServer**, plus **OpenSSL**, ACME and post-quantum algorithms. Every lab runs on a laptop with Docker and can be rebuilt from this repo.
 
 I work in CA operations as a PKI professional. This repo rebuilds the way a licensed CA runs, from an offline root to end-entity certificates, using lab keys and lab names only.
 
@@ -16,6 +16,10 @@ I work in CA operations as a PKI professional. This repo rebuilds the way a lice
 | 05 | Automation | ACME (certbot), EST and REST API enrolment | 📅 |
 | 06 | Kubernetes | Helm deploy, cert-manager, ConfigDump as code | 📅 |
 | 07 | Post-quantum | ML-DSA and hybrid CA chain, migration runbook | 📅 |
+| 08 | SignServer in Docker | SignServer beside EJBCA, admin access with an EJBCA-issued client cert | 📅 |
+| 09 | Timestamp Authority | RFC 3161 TSA with a certificate from the Lab Sub CA, verified with `openssl ts` | 📅 |
+| 10 | PDF document signing | Document-signer certificate from EJBCA, PDF Signer with timestamps | 📅 |
+| 11 | Code and pipeline signing | CMS and OpenPGP signing, signing in GitHub Actions | 📅 |
 
 Status: ✅ done · 🚧 in progress · 📅 planned
 
