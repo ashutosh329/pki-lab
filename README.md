@@ -16,7 +16,7 @@ I work in CA operations as a PKI professional. This repo rebuilds the way a lice
 | 05 | Automation | ACME (certbot), EST and REST API enrolment | 📅 |
 | 06 | Kubernetes | Helm deploy, cert-manager, ConfigDump as code | 📅 |
 | 07 | Post-quantum | ML-DSA and hybrid CA chain, migration runbook | 📅 |
-| 08 | SignServer in Docker | SignServer beside EJBCA, admin access with an EJBCA-issued client cert | 📅 |
+| 08 | [SignServer, production style](labs/08-signserver/) | Oracle schema, named admin certs only, own TLS cert, audit log, restart-safe | 🚧 |
 | 09 | Timestamp Authority | RFC 3161 TSA with a certificate from the Lab Sub CA, verified with `openssl ts` | 📅 |
 | 10 | PDF document signing | Document-signer certificate from EJBCA, PDF Signer with timestamps | 📅 |
 | 11 | Code and pipeline signing | CMS and OpenPGP signing, signing in GitHub Actions | 📅 |

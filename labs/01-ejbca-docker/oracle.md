@@ -1,6 +1,6 @@
 # Running lab 01 on Oracle Database
 
-EJBCA supports Oracle, and Keyfactor documents it for its Enterprise containers and appliances. The **Community** container image says it bundles JDBC drivers for MariaDB and PostgreSQL only, so Oracle is an experiment here, not a documented path.
+EJBCA supports Oracle, and the Community image ships the Oracle driver. Checked on 2026-12-23: `keyfactor/ejbca-ce` 9.6.3 contains `/opt/keyfactor/dbopt/oracle/jdbc-driver.jar` and selects it automatically when `DATABASE_JDBC_URL` starts with `jdbc:oracle:`. (Docker Hub's page only mentions MariaDB and PostgreSQL.)
 
 ## 1. Prepare the Oracle user
 
@@ -28,15 +28,13 @@ In `docker-compose.yml`, remove the MariaDB service and change the EJBCA environ
 
 `oracle-db` must resolve from inside the EJBCA container. If Oracle runs in Docker, put both containers on the same Docker network and use its container name. If Oracle runs on the host, use `host.docker.internal` (Docker Desktop) or the host IP, and make sure the listener accepts remote connections on 1521.
 
-## 3. Check whether the driver is there
+## 3. Check the driver was picked up
 
 ```bash
-docker exec ejbca sh -c 'find / -iname "ojdbc*.jar" 2>/dev/null'
-docker compose logs ejbca-node1 | grep -iE "oracle|datasource|jdbc" | head -20
+docker compose logs ejbca-node1 | grep -iE "Oracle database|datasource|jdbc" | head -20
 ```
 
-- **Jar found and no datasource errors:** continue to step 4.
-- **No jar, or "No suitable driver" / driver class errors:** the image cannot talk to Oracle as shipped. Either build a custom image that adds the Oracle JDBC driver to WildFly (undocumented for Community, advanced), or run this lab on PostgreSQL and keep Oracle for an Enterprise trial.
+The log should say `Oracle database.` near the start. The driver file is named `jdbc-driver.jar`, so searching for `ojdbc*.jar` finds nothing even though it is there.
 
 ## 4. Verify
 

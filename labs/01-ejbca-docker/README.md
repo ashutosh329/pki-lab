@@ -36,7 +36,7 @@ For HSM work (lab 04), either pin an older Community image (9.3.x) and add SoftH
 |---|---|---|
 | MariaDB | Yes, driver bundled | Default in this lab's compose file |
 | PostgreSQL | Yes, driver bundled | `jdbc:postgresql://host:5432/ejbca` |
-| Oracle | EJBCA supports it, but the Community image ships only MariaDB and PostgreSQL drivers | See [oracle.md](oracle.md) |
+| Oracle | Yes, driver bundled (`/opt/keyfactor/dbopt/oracle/`) | See [oracle.md](oracle.md) |
 
 ## Proof the CA survives a restart
 

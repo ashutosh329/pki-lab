@@ -1,0 +1,32 @@
+# Lab 08: production-style SignServer Community (lab use only).
+# - Oracle database (same Oracle 21c XE as EJBCA, separate schema user)
+# - Named admin certificates only (ALLOW_ANY=false)
+# - Own server TLS certificate issued by the lab CA
+# - Secrets in ./secrets (git-ignored), state in a named volume
+#
+# Usage: cp .env.example .env && edit .env && docker compose up -d
+services:
+  signserver:
+    image: keyfactor/signserver-ce:7.7.1      # pin the version; upgrade on purpose, not by accident
+    container_name: signserver
+    hostname: signserver.lab
+    environment:
+      DATABASE_JDBC_URL: ${DATABASE_JDBC_URL}
+      DATABASE_USER: signserver
+      DATABASE_PASSWORD: ${DB_PASSWORD}
+      APPSERVER_KEYSTORE_SECRET: ${TLS_KEYSTORE_PASSWORD}
+      ALLOW_ANY: "false"
+      LOG_AUDIT_TO_DB: "true"
+      HTTPSERVER_HOSTNAME: signserver.lab
+    extra_hosts:
+      - "host.docker.internal:host-gateway"    # lets the container reach Oracle on your host
+    volumes:
+      - ./secrets:/mnt/external/secrets:ro       # tls/cas/ManagementCA.crt, tls/ks/server.p12
+      - signserver-persistent:/mnt/persistent
+    ports:
+      - "127.0.0.1:8081:8080"                    # 8081/8444 so EJBCA can keep 80/443
+      - "127.0.0.1:8444:8443"
+    restart: unless-stopped
+
+volumes:
+  signserver-persistent:
